@@ -1,0 +1,110 @@
+/* Fechas señaladas (josra) */
+.jf-snow{position:fixed;top:0;left:0;pointer-events:none;z-index:9998}
+.jf-confetti{position:fixed;top:0;left:0;pointer-events:none;z-index:100001}
+
+/* Gorro */
+.jf-hat{position:absolute!important;z-index:1002;pointer-events:none;transform-origin:50% 80%;display:block;line-height:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.jf-hat svg{width:100%;height:100%;display:block}
+
+/* Guirnalda */
+.jf-garland{position:absolute;top:0;left:0;right:0;width:100%;z-index:1000;pointer-events:none;line-height:0;overflow:hidden}
+.jf-garland.jf-garland-top{position:fixed;z-index:9997}
+.jf-garland svg{display:block}
+.jf-blink .jf-b0 .jf-glow{animation:jfGlow 1.6s ease-in-out infinite}
+.jf-blink .jf-b1 .jf-glow{animation:jfGlow 1.6s ease-in-out .8s infinite}
+.jf-blink .jf-b0 ellipse:not(.jf-glow){animation:jfBulb 1.6s ease-in-out infinite}
+.jf-blink .jf-b1 ellipse:not(.jf-glow){animation:jfBulb 1.6s ease-in-out .8s infinite}
+@keyframes jfGlow{0%,100%{opacity:.55}50%{opacity:.05}}
+@keyframes jfBulb{0%,100%{opacity:1}50%{opacity:.45}}
+
+/* Barra */
+.jf-bar{position:relative;z-index:1001;text-align:center;font-size:15px;line-height:1.35;padding:9px 44px}
+.jf-bar-inner a{text-decoration:underline}
+.jf-bar .jf-count{font-variant-numeric:tabular-nums;white-space:nowrap}
+.jf-bar-x{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:24px;line-height:1;cursor:pointer;padding:4px 8px;opacity:.85}
+.jf-bar-x:hover{opacity:1}
+
+/* Marco de las fotos */
+.jf-frame{position:absolute!important;z-index:3;pointer-events:none;height:auto!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
+.jf-frame-tl{top:0;left:0}
+.jf-frame-tr{top:0;right:0}
+.jf-frame-bl{bottom:0;left:0}
+.jf-frame-br{bottom:0;right:0}
+
+/* Arbolitos */
+.jf-tree{position:fixed;bottom:8px;z-index:9990;line-height:0}
+.jf-tree svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.jf-tree-left{left:10px}
+.jf-tree-right{right:10px}
+.jf-tree[aria-hidden]{pointer-events:none}
+.jf-twinkle .jf-tree-lights circle:nth-child(odd){animation:jfBulb 1.4s ease-in-out infinite}
+.jf-twinkle .jf-tree-lights circle:nth-child(even){animation:jfBulb 1.4s ease-in-out .7s infinite}
+.jf-twinkle .jf-tree-star{animation:jfStar 2.4s ease-in-out infinite;transform-origin:50px 13px}
+@keyframes jfStar{0%,100%{opacity:1}50%{opacity:.6}}
+.jf-game{cursor:pointer;outline:none}
+.jf-game:hover svg,.jf-game:focus svg{transform:scale(1.06);transition:transform .2s}
+.jf-game:focus-visible svg{outline:2px solid #ffd23f;outline-offset:2px}
+.jf-bubble{position:absolute;bottom:100%;right:0;margin-bottom:8px;background:#fff;color:#222;font-size:13px;line-height:1.3;padding:7px 10px;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,.2);white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s;pointer-events:none}
+.jf-tree-left .jf-bubble{right:auto;left:0}
+.jf-game:hover .jf-bubble,.jf-game.jf-show-bubble .jf-bubble{opacity:1;transform:none}
+.jf-shake svg{animation:jfShake .3s ease-in-out 3}
+@keyframes jfShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+
+/* Trineo y Reyes */
+.jf-sleigh{position:fixed;left:0;z-index:9996;pointer-events:none;line-height:0;will-change:transform}
+.jf-sleigh svg{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+.jf-sleigh-santa svg{animation:jfBob 1.4s ease-in-out infinite}
+.jf-gallop{animation:jfGallop .5s ease-in-out infinite alternate}
+.jf-walk{animation:jfWalk .9s ease-in-out infinite alternate}
+.jf-walk:nth-child(2){animation-delay:.3s}
+.jf-walk:nth-child(3){animation-delay:.6s}
+@keyframes jfBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes jfGallop{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes jfWalk{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+
+/* Botón y calendario de adviento */
+.jf-advent-btn{position:fixed;top:50%;z-index:9995;border:0;cursor:pointer;background:linear-gradient(180deg,#c8102e,#8a0a12);color:#fff;font-weight:600;font-size:14px;padding:12px 8px;box-shadow:0 3px 12px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;gap:6px}
+.jf-advent-left{left:0;border-radius:0 10px 10px 0;transform:translateY(-50%)}
+.jf-advent-right{right:0;border-radius:10px 0 0 10px;transform:translateY(-50%)}
+.jf-advent-ico{font-size:20px;line-height:1}
+.jf-advent-txt{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.jf-advent-btn:hover{filter:brightness(1.1)}
+
+/* Tarjeta */
+.jf-overlay{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:rgba(10,20,15,.55);z-index:100000;display:flex;align-items:center;justify-content:center;padding:15px}
+.jf-card{position:relative;background:#fff;color:#222;border-radius:14px;max-width:420px;width:100%;max-height:92vh;overflow:auto;padding:26px 22px 20px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35);border-top:6px solid #c8102e}
+.jf-card-advent{max-width:640px;background:#fffaf3}
+.jf-card-x{position:absolute;top:6px;right:10px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#666}
+.jf-card-icon{font-size:42px;line-height:1;margin-bottom:8px}
+.jf-card-text{font-size:16px;margin:0 0 12px}
+.jf-win{font-weight:700;color:#1e6b34}
+.jf-btn{display:inline-block;background:#c8102e;color:#fff!important;padding:9px 18px;border-radius:6px;text-decoration:none!important;font-weight:600}
+.jf-coupon{border:2px dashed #c8102e;border-radius:10px;padding:12px;margin:8px 0 0;background:#fff}
+.jf-coupon-label{font-size:13px;color:#666}
+.jf-coupon-code{display:flex;justify-content:center;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}
+.jf-coupon-code code{font-size:20px;font-weight:700;color:#c8102e;background:#fff3f3;padding:4px 10px;border-radius:6px;letter-spacing:1px}
+.jf-copy{border:1px solid #c8102e;background:#fff;color:#c8102e;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:13px}
+.jf-coupon-prize{font-weight:600}
+.jf-coupon-until{font-size:12px;color:#666;margin-top:4px}
+.jf-advent-title{margin:0 0 4px;color:#8a0a12}
+.jf-advent-help{margin:0 0 12px;color:#555}
+.jf-doors{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
+.jf-door{position:relative;aspect-ratio:1/1;min-height:52px;border:0;border-radius:8px;cursor:pointer;font-weight:700;font-size:20px;color:#fff;background:linear-gradient(135deg,#1e6b34,#14502a);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.jf-door:nth-child(3n){background:linear-gradient(135deg,#c8102e,#8a0a12)}
+.jf-door:nth-child(4n){background:linear-gradient(135deg,#d4a017,#a77b0c)}
+.jf-door.jf-locked{opacity:.55;cursor:not-allowed}
+.jf-door.jf-missed{opacity:.35;cursor:default}
+.jf-door.jf-today{box-shadow:0 0 0 3px #ffd23f,0 0 16px #ffd23f;animation:jfToday 1.6s ease-in-out infinite}
+.jf-door.jf-open{background:#fff!important;color:#1e6b34;box-shadow:inset 0 0 0 2px #1e6b34}
+.jf-door-today{position:absolute;bottom:3px;left:0;right:0;font-size:10px;font-weight:600;text-transform:uppercase}
+.jf-door-check{position:absolute;top:2px;right:5px;font-size:12px}
+.jf-door.jf-nope{animation:jfShake .25s 2}
+@keyframes jfToday{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media (max-width:767px){
+  .jf-bar{font-size:13px;padding:7px 36px}
+  .jf-doors{grid-template-columns:repeat(4,1fr)}
+  .jf-advent-btn{padding:9px 6px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .jf-garland *,.jf-tree *,.jf-door,.jf-sleigh *{animation:none!important;transition:none!important}
+}
