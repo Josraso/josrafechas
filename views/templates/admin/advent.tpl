@@ -1,4 +1,4 @@
-<table class="table jf-advent">
+<table class="table jfs-advent">
   <thead>
     <tr>
       <th>{l s='Casilla' mod='josrafechas'}</th>

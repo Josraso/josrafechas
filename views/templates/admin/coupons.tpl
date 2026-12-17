@@ -1,6 +1,6 @@
 <div class="panel">
   <div class="panel-heading"><i class="icon-ticket"></i> {l s='Cupones generados' mod='josrafechas'}</div>
-  <div class="row jf-stats">
+  <div class="row jfs-stats">
     <div class="col-sm-3"><strong>{$jf_stats.tries_today|intval}</strong><br>{l s='jugadas hoy' mod='josrafechas'}</div>
     <div class="col-sm-3"><strong>{$jf_stats.wins_today|intval} / {$jf_stats.cap_day|intval}</strong><br>{l s='premios del juego hoy' mod='josrafechas'}</div>
     <div class="col-sm-3"><strong>{$jf_stats.wins_total|intval} / {$jf_stats.cap_total|intval}</strong><br>{l s='premios del juego en la campaña' mod='josrafechas'}</div>

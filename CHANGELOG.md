@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-17
+
+- Arreglado: en la ficha de producto con josrafichaproducto, el bloque de precio y compra salía estrecho y centrado, con sombra y borde rojo. Los dos módulos usaban nombres de estilos iguales; ahora los de Fechas señaladas son propios y ya no tocan nada de otros módulos.
+
 ## 1.0.0 — 2026-12-08
 
 Primera versión, con la campaña de Navidad:

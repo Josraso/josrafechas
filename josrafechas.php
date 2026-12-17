@@ -30,7 +30,7 @@ class Josrafechas extends Module
     {
         $this->name = 'josrafechas';
         $this->tab = 'front_office_features';
-        $this->version = '1.0.0';
+        $this->version = '1.0.1';
         $this->author = 'josra';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -1164,7 +1164,7 @@ class Josrafechas extends Module
                     break;
                 case 'date':
                     $in['type'] = 'text';
-                    $in['class'] = 'fixed-width-sm jf-date';
+                    $in['class'] = 'fixed-width-sm jfs-date';
                     $in['maxlength'] = 5;
                     $in['prefix'] = '<i class="icon-calendar"></i>';
                     $values[$name] = $s[$name];
@@ -1294,7 +1294,7 @@ class Josrafechas extends Module
 
     protected function categoriesField($name, array $selected)
     {
-        $tree = new HelperTreeCategories('jf-tree-' . $name, null);
+        $tree = new HelperTreeCategories('jfs-tree-' . $name, null);
         $tree->setInputName($name)
             ->setSelectedCategories(array_map('intval', $selected))
             ->setUseCheckBox(true)

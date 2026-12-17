@@ -2,7 +2,7 @@
 <module>
     <name>josrafechas</name>
     <displayName><![CDATA[Fechas señaladas]]></displayName>
-    <version><![CDATA[1.0.0]]></version>
+    <version><![CDATA[1.0.1]]></version>
     <description><![CDATA[Ambienta la tienda en fechas especiales. Navidad: nieve, gorro en el logo, guirnalda, cuenta atrás, marco en las fotos, Papá Noel y Reyes, insignias, calendario de adviento y minijuego con cupón.]]></description>
     <author><![CDATA[josra]]></author>
     <tab><![CDATA[front_office_features]]></tab>

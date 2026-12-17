@@ -5,19 +5,19 @@
   $(function () {
     // Fechas día/mes con el calendario nativo
     if ($.fn.datepicker) {
-      $('.jf-date').each(function () {
+      $('.jfs-date').each(function () {
         $(this).datepicker({ dateFormat: 'dd/mm', firstDay: 1, changeMonth: true, changeYear: false });
       });
     }
 
     // Selector de productos con chips
-    $('.jf-products').each(function () {
+    $('.jfs-products').each(function () {
       var box = $(this);
       var url = box.data('search-url');
-      var ids = box.find('.jf-products-ids');
-      var chips = box.find('.jf-chips');
-      var input = box.find('.jf-search');
-      var results = box.find('.jf-results');
+      var ids = box.find('.jfs-products-ids');
+      var chips = box.find('.jfs-chips');
+      var input = box.find('.jfs-search');
+      var results = box.find('.jfs-results');
       var timer = null;
 
       function current() {
@@ -26,14 +26,14 @@
       }
       function sync() {
         var list = [];
-        chips.find('.jf-chip').each(function () { list.push(String($(this).data('id'))); });
+        chips.find('.jfs-chip').each(function () { list.push(String($(this).data('id'))); });
         ids.val(list.join(','));
       }
       function esc(s) { return $('<div>').text(s == null ? '' : String(s)).html(); }
 
-      chips.on('click', '.jf-chip-x', function (e) {
+      chips.on('click', '.jfs-chip-x', function (e) {
         e.preventDefault();
-        $(this).closest('.jf-chip').remove();
+        $(this).closest('.jfs-chip').remove();
         sync();
       });
 
@@ -44,7 +44,7 @@
         timer = setTimeout(function () {
           $.getJSON(url, { q: q }).done(function (data) {
             results.empty();
-            if (!data || !data.length) { results.append('<li class="jf-none">—</li>').show(); return; }
+            if (!data || !data.length) { results.append('<li class="jfs-none">—</li>').show(); return; }
             $.each(data, function (i, p) {
               results.append('<li data-id="' + parseInt(p.id, 10) + '" data-name="' + esc(p.name) + '">#' + parseInt(p.id, 10) + ' ' + esc(p.name) + (p.ref ? ' <small>(' + esc(p.ref) + ')</small>' : '') + '</li>');
             });
@@ -58,7 +58,7 @@
         e.preventDefault();
         var id = String($(this).data('id'));
         if ($.inArray(id, current()) === -1) {
-          chips.append('<span class="jf-chip" data-id="' + id + '">#' + id + ' ' + esc($(this).data('name')) + ' <a href="#" class="jf-chip-x">&times;</a></span>');
+          chips.append('<span class="jfs-chip" data-id="' + id + '">#' + id + ' ' + esc($(this).data('name')) + ' <a href="#" class="jfs-chip-x">&times;</a></span>');
           sync();
         }
         input.val('');

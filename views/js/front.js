@@ -111,7 +111,7 @@
   /* ------------------------------------------------------------------ */
 
   function closeCard() {
-    var o = document.querySelector('.jf-overlay');
+    var o = document.querySelector('.jfs-overlay');
     if (o && o.parentNode) {
       o.parentNode.removeChild(o);
     }
@@ -126,18 +126,18 @@
 
   function card(html, extraClass) {
     closeCard();
-    var overlay = make('div', 'jf-overlay');
-    var box = make('div', 'jf-card' + (extraClass ? ' ' + extraClass : ''));
+    var overlay = make('div', 'jfs-overlay');
+    var box = make('div', 'jfs-card' + (extraClass ? ' ' + extraClass : ''));
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
-    box.innerHTML = '<button type="button" class="jf-card-x" aria-label="' + esc(T.close) + '">&times;</button>' + html;
+    box.innerHTML = '<button type="button" class="jfs-card-x" aria-label="' + esc(T.close) + '">&times;</button>' + html;
     overlay.appendChild(box);
     overlay.addEventListener('click', function (e) {
       if (e.target === overlay) {
         closeCard();
       }
     });
-    box.querySelector('.jf-card-x').addEventListener('click', closeCard);
+    box.querySelector('.jfs-card-x').addEventListener('click', closeCard);
     document.addEventListener('keydown', escClose);
     document.body.appendChild(overlay);
     bindCopy(box);
@@ -145,22 +145,22 @@
   }
 
   function couponHtml(r) {
-    return '<div class="jf-coupon">' +
-      '<div class="jf-coupon-label">' + esc(T.yourCode) + '</div>' +
-      '<div class="jf-coupon-code"><code>' + esc(r.code) + '</code>' +
-      '<button type="button" class="jf-copy" data-code="' + esc(r.code) + '">' + esc(T.copy) + '</button></div>' +
-      (r.prize ? '<div class="jf-coupon-prize">' + esc(r.prize) + '</div>' : '') +
-      (r.until ? '<div class="jf-coupon-until">' + esc(T.validUntil) + ' ' + esc(r.until) + '. ' + esc(T.auto) + '</div>' : '') +
+    return '<div class="jfs-coupon">' +
+      '<div class="jfs-coupon-label">' + esc(T.yourCode) + '</div>' +
+      '<div class="jfs-coupon-code"><code>' + esc(r.code) + '</code>' +
+      '<button type="button" class="jfs-copy" data-code="' + esc(r.code) + '">' + esc(T.copy) + '</button></div>' +
+      (r.prize ? '<div class="jfs-coupon-prize">' + esc(r.prize) + '</div>' : '') +
+      (r.until ? '<div class="jfs-coupon-until">' + esc(T.validUntil) + ' ' + esc(r.until) + '. ' + esc(T.auto) + '</div>' : '') +
       '</div>';
   }
 
   function loginHtml(msg) {
-    return '<p class="jf-card-text">' + esc(msg || T.login) + '</p>' +
-      '<p><a class="jf-btn" href="' + esc(C.login) + '">' + esc(T.loginBtn) + '</a></p>';
+    return '<p class="jfs-card-text">' + esc(msg || T.login) + '</p>' +
+      '<p><a class="jfs-btn" href="' + esc(C.login) + '">' + esc(T.loginBtn) + '</a></p>';
   }
 
   function bindCopy(root) {
-    var btns = root.querySelectorAll('.jf-copy');
+    var btns = root.querySelectorAll('.jfs-copy');
     Array.prototype.forEach.call(btns, function (b) {
       b.addEventListener('click', function () {
         var code = b.getAttribute('data-code');
@@ -230,7 +230,7 @@
     if (reduced || (!o.mobile && isMobile())) {
       return;
     }
-    var canvas = make('canvas', 'jf-snow');
+    var canvas = make('canvas', 'jfs-snow');
     canvas.setAttribute('aria-hidden', 'true');
     document.body.appendChild(canvas);
     var ctx = canvas.getContext('2d');
@@ -326,16 +326,16 @@
 
   var HAT_SVG = '<svg viewBox="0 0 200 170" overflow="visible" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
     '<defs>' +
-    '<linearGradient id="jfHatRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef3b3b"/><stop offset=".55" stop-color="#c8161e"/><stop offset="1" stop-color="#8a0a12"/></linearGradient>' +
-    '<linearGradient id="jfHatShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>' +
-    '<radialGradient id="jfFur" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f2f2f2"/><stop offset="1" stop-color="#d6dbe0"/></radialGradient>' +
+    '<linearGradient id="jfsHatRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef3b3b"/><stop offset=".55" stop-color="#c8161e"/><stop offset="1" stop-color="#8a0a12"/></linearGradient>' +
+    '<linearGradient id="jfsHatShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>' +
+    '<radialGradient id="jfsFur" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f2f2f2"/><stop offset="1" stop-color="#d6dbe0"/></radialGradient>' +
     '</defs>' +
     // cuerpo del gorro, con la punta caída hacia la derecha
-    '<path d="M26 128 C28 80 58 36 104 30 C140 26 168 40 178 70 C184 88 186 104 182 116 C176 100 168 86 156 80 C154 96 152 112 152 128 Z" fill="url(#jfHatRed)"/>' +
+    '<path d="M26 128 C28 80 58 36 104 30 C140 26 168 40 178 70 C184 88 186 104 182 116 C176 100 168 86 156 80 C154 96 152 112 152 128 Z" fill="url(#jfsHatRed)"/>' +
     '<path d="M50 124 C54 88 76 56 108 42 C88 62 74 92 72 124 Z" fill="#fff" opacity=".18"/>' +
-    '<path d="M26 128 C28 80 58 36 104 30 C140 26 168 40 178 70 C184 88 186 104 182 116 C176 100 168 86 156 80 C154 96 152 112 152 128 Z" fill="url(#jfHatShade)"/>' +
+    '<path d="M26 128 C28 80 58 36 104 30 C140 26 168 40 178 70 C184 88 186 104 182 116 C176 100 168 86 156 80 C154 96 152 112 152 128 Z" fill="url(#jfsHatShade)"/>' +
     // ribete de pelo
-    '<g fill="url(#jfFur)">' +
+    '<g fill="url(#jfsFur)">' +
     '<rect x="10" y="116" width="156" height="34" rx="17"/>' +
     '<circle cx="22" cy="126" r="13"/><circle cx="40" cy="120" r="12"/><circle cx="60" cy="118" r="12"/><circle cx="82" cy="117" r="12"/>' +
     '<circle cx="104" cy="117" r="12"/><circle cx="126" cy="118" r="12"/><circle cx="146" cy="121" r="12"/><circle cx="160" cy="129" r="12"/>' +
@@ -343,7 +343,7 @@
     '<circle cx="118" cy="148" r="10"/><circle cx="140" cy="146" r="10"/><circle cx="157" cy="140" r="10"/>' +
     '</g>' +
     // borla
-    '<g fill="url(#jfFur)">' +
+    '<g fill="url(#jfsFur)">' +
     '<circle cx="182" cy="120" r="15"/><circle cx="173" cy="113" r="8"/><circle cx="191" cy="112" r="8"/><circle cx="191" cy="129" r="8"/><circle cx="173" cy="129" r="8"/>' +
     '</g>' +
     '</svg>';
@@ -364,14 +364,14 @@
     }
     found.forEach(function (img) {
       var parent = img.parentNode;
-      if (!parent || parent.querySelector('.jf-hat')) {
+      if (!parent || parent.querySelector('.jfs-hat')) {
         return;
       }
       ensurePositioned(parent);
       if (window.getComputedStyle(parent).overflow === 'hidden') {
         parent.style.overflow = 'visible';
       }
-      var h = make('span', 'jf-hat', HAT_SVG);
+      var h = make('span', 'jfs-hat', HAT_SVG);
       parent.appendChild(h);
 
       function place() {
@@ -430,9 +430,9 @@
         var bx = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * (x0 + span / 2) + t * t * x1;
         var by = (1 - t) * (1 - t) * top + 2 * (1 - t) * t * (top + sag * 2) + t * t * top;
         var col = BULB_COLORS[b % BULB_COLORS.length];
-        bulbs += '<g class="jf-bulb jf-b' + (b % 2) + '" transform="translate(' + bx.toFixed(1) + ' ' + by.toFixed(1) + ') rotate(' + ((t - 0.5) * -40).toFixed(0) + ')">' +
+        bulbs += '<g class="jfs-bulb jfs-b' + (b % 2) + '" transform="translate(' + bx.toFixed(1) + ' ' + by.toFixed(1) + ') rotate(' + ((t - 0.5) * -40).toFixed(0) + ')">' +
           '<rect x="-2.5" y="0" width="5" height="5" rx="1" fill="#2b3a2b"/>' +
-          '<ellipse class="jf-glow" cx="0" cy="11" rx="7" ry="9" fill="' + col + '" opacity=".35"/>' +
+          '<ellipse class="jfs-glow" cx="0" cy="11" rx="7" ry="9" fill="' + col + '" opacity=".35"/>' +
           '<ellipse cx="0" cy="10" rx="4" ry="6" fill="' + col + '"/>' +
           '<ellipse cx="-1.3" cy="8" rx="1.2" ry="2" fill="#fff" opacity=".7"/></g>';
         b++;
@@ -461,7 +461,7 @@
     if (!o.mobile && isMobile()) {
       return;
     }
-    var holder = make('div', 'jf-garland' + (o.blink && !reduced ? ' jf-blink' : '') + (o.position === 'top' ? ' jf-garland-top' : ''));
+    var holder = make('div', 'jfs-garland' + (o.blink && !reduced ? ' jfs-blink' : '') + (o.position === 'top' ? ' jfs-garland-top' : ''));
     holder.setAttribute('aria-hidden', 'true');
     if (o.position === 'top') {
       document.body.appendChild(holder);
@@ -490,19 +490,19 @@
   /* ------------------------------------------------------------------ */
 
   function bar(o) {
-    var closedKey = 'jf-bar-' + o.key;
+    var closedKey = 'jfs-bar-' + o.key;
     if (o.close && local && local.getItem(closedKey) === C.day) {
       return;
     }
     var offset = o.now - Date.now();
-    var el = make('div', 'jf-bar');
+    var el = make('div', 'jfs-bar');
     el.style.background = o.bg;
     el.style.color = o.color;
     el.setAttribute('role', 'region');
-    var inner = make('div', 'jf-bar-inner');
+    var inner = make('div', 'jfs-bar-inner');
     el.appendChild(inner);
     if (o.close) {
-      var x = make('button', 'jf-bar-x', '&times;');
+      var x = make('button', 'jfs-bar-x', '&times;');
       x.type = 'button';
       x.setAttribute('aria-label', T.close);
       x.style.color = o.color;
@@ -550,7 +550,7 @@
         return;
       }
       var text = esc(o.text);
-      text = o.target ? text.replace('{cuenta}', '<strong class="jf-count">' + fmt(left) + '</strong>') : text.replace('{cuenta}', '');
+      text = o.target ? text.replace('{cuenta}', '<strong class="jfs-count">' + fmt(left) + '</strong>') : text.replace('{cuenta}', '');
       inner.innerHTML = wrap(text);
     }
     render();
@@ -581,13 +581,13 @@
     }
     function apply() {
       safeQueryAll(o.selector).forEach(function (box) {
-        if (box.getAttribute('data-jf-frame')) {
+        if (box.getAttribute('data-jfs-frame')) {
           return;
         }
-        box.setAttribute('data-jf-frame', '1');
+        box.setAttribute('data-jfs-frame', '1');
         ensurePositioned(box);
         corners.forEach(function (c) {
-          var img = make('img', 'jf-frame jf-frame-' + c);
+          var img = make('img', 'jfs-frame jfs-frame-' + c);
           img.src = o.img;
           img.alt = '';
           img.setAttribute('aria-hidden', 'true');
@@ -668,17 +668,17 @@
   /* ------------------------------------------------------------------ */
 
   var TREE_SVG = '<svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-    '<defs><linearGradient id="jfTree" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b6b34"/><stop offset=".5" stop-color="#2e9a4b"/><stop offset="1" stop-color="#145227"/></linearGradient></defs>' +
+    '<defs><linearGradient id="jfsTree" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b6b34"/><stop offset=".5" stop-color="#2e9a4b"/><stop offset="1" stop-color="#145227"/></linearGradient></defs>' +
     '<rect x="43" y="108" width="14" height="16" rx="2" fill="#7a4a24"/>' +
-    '<path d="M50 14 L82 56 L66 56 L90 86 L72 86 L96 112 L4 112 L28 86 L10 86 L34 56 L18 56 Z" fill="url(#jfTree)"/>' +
+    '<path d="M50 14 L82 56 L66 56 L90 86 L72 86 L96 112 L4 112 L28 86 L10 86 L34 56 L18 56 Z" fill="url(#jfsTree)"/>' +
     '<path d="M20 86 Q50 96 80 80 M28 56 Q50 66 72 52 M14 112 Q50 118 88 106" stroke="#ffd23f" stroke-width="1.6" fill="none" opacity=".85"/>' +
-    '<g class="jf-tree-lights">' +
+    '<g class="jfs-tree-lights">' +
     '<circle cx="34" cy="62" r="3.6" fill="#ff3b3b"/><circle cx="60" cy="58" r="3.6" fill="#3fa9ff"/>' +
     '<circle cx="46" cy="78" r="3.6" fill="#ffd23f"/><circle cx="70" cy="90" r="3.6" fill="#ff3b3b"/>' +
     '<circle cx="28" cy="94" r="3.6" fill="#ff6ad5"/><circle cx="52" cy="100" r="3.6" fill="#3ddc84"/>' +
     '<circle cx="78" cy="106" r="3.6" fill="#ffd23f"/><circle cx="20" cy="108" r="3.6" fill="#3fa9ff"/>' +
     '</g>' +
-    '<path class="jf-tree-star" d="M50 2 L53.5 10.5 L62.5 11 L55.5 16.5 L58 25 L50 20 L42 25 L44.5 16.5 L37.5 11 L46.5 10.5 Z" fill="#ffd23f" stroke="#e0a800" stroke-width="1"/>' +
+    '<path class="jfs-tree-star" d="M50 2 L53.5 10.5 L62.5 11 L55.5 16.5 L58 25 L50 20 L42 25 L44.5 16.5 L37.5 11 L46.5 10.5 Z" fill="#ffd23f" stroke="#e0a800" stroke-width="1"/>' +
     '<rect x="62" y="114" width="16" height="12" rx="1.5" fill="#c8102e"/><rect x="68.5" y="114" width="3" height="12" fill="#ffd23f"/>' +
     '<rect x="24" y="116" width="13" height="10" rx="1.5" fill="#3fa9ff"/><rect x="29" y="116" width="3" height="10" fill="#fff"/>' +
     '</svg>';
@@ -693,7 +693,7 @@
       positions = ['right'];
     }
     positions.forEach(function (side, idx) {
-      var t = make('div', 'jf-tree jf-tree-' + side + (reduced ? '' : ' jf-twinkle'), TREE_SVG);
+      var t = make('div', 'jfs-tree jfs-tree-' + side + (reduced ? '' : ' jfs-twinkle'), TREE_SVG);
       var size = mobile ? Math.min(o.size, 56) : o.size;
       t.style.width = Math.round(size * 100 / 130) + 'px';
       t.style.height = size + 'px';
@@ -708,19 +708,19 @@
   }
 
   function setupGame(t, game) {
-    t.className += ' jf-game';
+    t.className += ' jfs-game';
     t.setAttribute('role', 'button');
     t.setAttribute('tabindex', '0');
     t.setAttribute('title', game.hint);
     t.setAttribute('aria-label', game.hint);
-    var bubble = make('div', 'jf-bubble');
+    var bubble = make('div', 'jfs-bubble');
     bubble.textContent = game.hint;
     t.appendChild(bubble);
-    var hintKey = 'jf-hint-' + C.day;
+    var hintKey = 'jfs-hint-' + C.day;
     if (!(session && session.getItem(hintKey))) {
-      t.className += ' jf-show-bubble';
+      t.className += ' jfs-show-bubble';
       setTimeout(function () {
-        t.className = t.className.replace(' jf-show-bubble', '');
+        t.className = t.className.replace(' jfs-show-bubble', '');
       }, 7000);
       if (session) {
         session.setItem(hintKey, '1');
@@ -732,26 +732,26 @@
         return;
       }
       if (!C.logged) {
-        card(loginHtml(T.login), 'jf-card-game');
+        card(loginHtml(T.login), 'jfs-card-game');
         return;
       }
       busy = true;
-      t.className += ' jf-shake';
+      t.className += ' jfs-shake';
       ajax('game_play', {}, function (r) {
         setTimeout(function () {
           busy = false;
-          t.className = t.className.replace(' jf-shake', '');
+          t.className = t.className.replace(' jfs-shake', '');
           if (r.login) {
-            card(loginHtml(r.error), 'jf-card-game');
+            card(loginHtml(r.error), 'jfs-card-game');
           } else if (!r.ok) {
-            card('<p class="jf-card-text">' + esc(r.error || T.error) + '</p>', 'jf-card-game');
+            card('<p class="jfs-card-text">' + esc(r.error || T.error) + '</p>', 'jfs-card-game');
           } else if (r.win) {
-            card('<div class="jf-card-icon">🎁</div><p class="jf-card-text jf-win">' + esc(r.text) + '</p>' + couponHtml(r), 'jf-card-game');
+            card('<div class="jfs-card-icon">🎁</div><p class="jfs-card-text jfs-win">' + esc(r.text) + '</p>' + couponHtml(r), 'jfs-card-game');
             if (!reduced) {
               confetti(2.5);
             }
           } else {
-            card('<div class="jf-card-icon">🎄</div><p class="jf-card-text">' + esc(r.text) + '</p>', 'jf-card-game');
+            card('<div class="jfs-card-icon">🎄</div><p class="jfs-card-text">' + esc(r.text) + '</p>', 'jfs-card-game');
           }
         }, reduced ? 0 : 900);
       });
@@ -770,7 +770,7 @@
   /* ------------------------------------------------------------------ */
 
   function reindeer(x, y) {
-    return '<g transform="translate(' + x + ' ' + y + ')"><g class="jf-gallop">' +
+    return '<g transform="translate(' + x + ' ' + y + ')"><g class="jfs-gallop">' +
       '<path d="M2 30 L-4 44 M8 30 L6 46 M30 30 L36 44 M36 29 L44 40" stroke="#5b3a1c" stroke-width="3" stroke-linecap="round"/>' +
       '<ellipse cx="20" cy="24" rx="20" ry="9" fill="#8b5a2b"/>' +
       '<path d="M34 20 Q42 10 44 4 L50 6 Q46 16 40 26 Z" fill="#8b5a2b"/>' +
@@ -807,7 +807,7 @@
     '</svg>';
 
   function camel(x, robe, crown) {
-    return '<g transform="translate(' + x + ' 0)"><g class="jf-walk">' +
+    return '<g transform="translate(' + x + ' 0)"><g class="jfs-walk">' +
       '<path d="M14 62 L12 92 M22 63 L24 92 M50 62 L48 92 M58 60 L62 92" stroke="#b07a3c" stroke-width="4" stroke-linecap="round"/>' +
       '<path d="M8 62 Q6 44 22 40 Q30 26 40 38 Q50 30 58 42 Q66 46 66 54 L70 34 Q72 22 80 20 L86 22 Q88 28 82 30 L78 32 L74 58 Q70 66 58 66 L14 66 Q8 66 8 62 Z" fill="#c8924c"/>' +
       '<circle cx="82" cy="24" r="1.4" fill="#222"/>' +
@@ -823,7 +823,7 @@
 
   var REYES_SVG = '<svg viewBox="0 -14 330 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
     camel(0, '#2f7d3f', '#ffd23f') + camel(92, '#6c2a8c', '#ffd23f') + camel(184, '#b3121f', '#ffd23f') +
-    '<g class="jf-star"><path d="M300 -6 L304 4 L314 5 L306 11 L309 21 L300 15 L291 21 L294 11 L286 5 L296 4 Z" fill="#ffd23f"/>' +
+    '<g class="jfs-star"><path d="M300 -6 L304 4 L314 5 L306 11 L309 21 L300 15 L291 21 L294 11 L286 5 L296 4 Z" fill="#ffd23f"/>' +
     '<path d="M288 8 L262 18 M290 12 L268 26" stroke="#ffe680" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>' +
     '</svg>';
 
@@ -838,7 +838,7 @@
       }
       running = true;
       var w = isMobile() ? Math.round(o.size * 0.7) : o.size;
-      var el = make('div', 'jf-sleigh jf-sleigh-' + o.kind, o.kind === 'reyes' ? REYES_SVG : SANTA_SVG);
+      var el = make('div', 'jfs-sleigh jfs-sleigh-' + o.kind, o.kind === 'reyes' ? REYES_SVG : SANTA_SVG);
       el.style.width = w + 'px';
       var vh = window.innerHeight;
       el.style.top = Math.round(vh * (0.06 + Math.random() * 0.2)) + 'px';
@@ -892,7 +892,7 @@
     if (reduced) {
       return;
     }
-    var canvas = make('canvas', 'jf-confetti');
+    var canvas = make('canvas', 'jfs-confetti');
     canvas.setAttribute('aria-hidden', 'true');
     document.body.appendChild(canvas);
     var ctx = canvas.getContext('2d');
@@ -943,7 +943,7 @@
   }
 
   function newyear(o) {
-    var key = 'jf-ny-' + C.day;
+    var key = 'jfs-ny-' + C.day;
     if (session && session.getItem(key)) {
       return;
     }
@@ -960,7 +960,7 @@
   /* ------------------------------------------------------------------ */
 
   function advent(o) {
-    var btn = make('button', 'jf-advent-btn jf-advent-' + o.side, '<span class="jf-advent-ico">🎁</span><span class="jf-advent-txt">' + esc(o.title) + '</span>');
+    var btn = make('button', 'jfs-advent-btn jfs-advent-' + o.side, '<span class="jfs-advent-ico">🎁</span><span class="jfs-advent-txt">' + esc(o.title) + '</span>');
     btn.type = 'button';
     document.body.appendChild(btn);
 
@@ -990,34 +990,34 @@
     var opened = {};
 
     function doorHtml(n) {
-      var cls = 'jf-door';
+      var cls = 'jfs-door';
       var state = '';
       if (opened[n]) {
-        cls += ' jf-open';
-        state = '<span class="jf-door-check">✓</span>';
+        cls += ' jfs-open';
+        state = '<span class="jfs-door-check">✓</span>';
       } else if (n === o.today) {
-        cls += ' jf-today';
+        cls += ' jfs-today';
       } else if (n > o.today) {
-        cls += ' jf-locked';
+        cls += ' jfs-locked';
       } else {
-        cls += o.past ? ' jf-past-ok' : ' jf-missed';
+        cls += o.past ? ' jfs-past-ok' : ' jfs-missed';
       }
-      return '<button type="button" class="' + cls + '" data-day="' + n + '"><span class="jf-door-num">' + labelFor(n) + '</span>' +
-        (n === o.today && !opened[n] ? '<span class="jf-door-today">' + esc(T.today) + '</span>' : '') + state + '</button>';
+      return '<button type="button" class="' + cls + '" data-day="' + n + '"><span class="jfs-door-num">' + labelFor(n) + '</span>' +
+        (n === o.today && !opened[n] ? '<span class="jfs-door-today">' + esc(T.today) + '</span>' : '') + state + '</button>';
     }
 
     function render(box) {
-      var grid = box.querySelector('.jf-doors');
+      var grid = box.querySelector('.jfs-doors');
       grid.innerHTML = order.map(doorHtml).join('');
     }
 
     function show(box, n) {
       var r = opened[n];
-      var msg = box.querySelector('.jf-advent-msg');
+      var msg = box.querySelector('.jfs-advent-msg');
       if (r.used) {
-        msg.innerHTML = '<p class="jf-card-text">' + esc(T.opened) + ': <strong>' + esc(r.code) + '</strong> (' + esc(T.used) + ')</p>';
+        msg.innerHTML = '<p class="jfs-card-text">' + esc(T.opened) + ': <strong>' + esc(r.code) + '</strong> (' + esc(T.used) + ')</p>';
       } else if (r.expired) {
-        msg.innerHTML = '<p class="jf-card-text">' + esc(T.opened) + ': <strong>' + esc(r.code) + '</strong> (' + esc(T.expired) + ')</p>';
+        msg.innerHTML = '<p class="jfs-card-text">' + esc(T.opened) + ': <strong>' + esc(r.code) + '</strong> (' + esc(T.expired) + ')</p>';
       } else {
         msg.innerHTML = couponHtml(r);
         bindCopy(msg);
@@ -1025,9 +1025,9 @@
     }
 
     function open() {
-      var box = card('<h3 class="jf-advent-title">' + esc(o.title) + '</h3>' +
-        '<p class="jf-advent-help">' + esc(T.adventHelp) + '</p>' +
-        '<div class="jf-doors"></div><div class="jf-advent-msg"></div>', 'jf-card-advent');
+      var box = card('<h3 class="jfs-advent-title">' + esc(o.title) + '</h3>' +
+        '<p class="jfs-advent-help">' + esc(T.adventHelp) + '</p>' +
+        '<div class="jfs-doors"></div><div class="jfs-advent-msg"></div>', 'jfs-card-advent');
       render(box);
       if (C.logged) {
         var xhr = new XMLHttpRequest();
@@ -1046,7 +1046,7 @@
         };
         xhr.send();
       }
-      box.querySelector('.jf-doors').addEventListener('click', function (e) {
+      box.querySelector('.jfs-doors').addEventListener('click', function (e) {
         var d = e.target;
         while (d && d !== box && !d.getAttribute('data-day')) {
           d = d.parentNode;
@@ -1055,21 +1055,21 @@
           return;
         }
         var n = parseInt(d.getAttribute('data-day'), 10);
-        var msg = box.querySelector('.jf-advent-msg');
+        var msg = box.querySelector('.jfs-advent-msg');
         if (opened[n]) {
           show(box, n);
           return;
         }
         if (n > o.today) {
-          msg.innerHTML = '<p class="jf-card-text">' + esc(T.locked) + '</p>';
-          d.className += ' jf-nope';
+          msg.innerHTML = '<p class="jfs-card-text">' + esc(T.locked) + '</p>';
+          d.className += ' jfs-nope';
           setTimeout(function () {
-            d.className = d.className.replace(' jf-nope', '');
+            d.className = d.className.replace(' jfs-nope', '');
           }, 500);
           return;
         }
         if (n < o.today && !o.past) {
-          msg.innerHTML = '<p class="jf-card-text">' + esc(T.missed) + '</p>';
+          msg.innerHTML = '<p class="jfs-card-text">' + esc(T.missed) + '</p>';
           return;
         }
         if (!C.logged) {
@@ -1082,7 +1082,7 @@
           if (r.login) {
             msg.innerHTML = loginHtml(r.error);
           } else if (!r.ok) {
-            msg.innerHTML = '<p class="jf-card-text">' + esc(r.error || T.error) + '</p>';
+            msg.innerHTML = '<p class="jfs-card-text">' + esc(r.error || T.error) + '</p>';
           } else {
             opened[n] = r;
             render(box);
